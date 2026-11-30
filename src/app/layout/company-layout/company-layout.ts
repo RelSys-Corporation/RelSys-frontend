@@ -2,9 +2,9 @@ import { Component, inject } from '@angular/core';
 import { MATERIAL_MODULES } from '../../shared/material/material.imports';
 import { AuthService } from '../../core/services/auth-service/auth-service';
 import { AsyncPipe } from '@angular/common';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+import { filter, map, tap } from 'rxjs';
 
 @Component({
   imports: [
@@ -21,13 +21,22 @@ export class CompanyLayout {
   private authService = inject(AuthService);
   private router = inject(Router);
   private fb = inject(FormBuilder);
-  private snackBar = inject(MatSnackBar);
-
-  userCompanies$ = this.authService.getUserCompanies();
 
   authForm = this.fb.group({
-    company: [null]
+    company: this.fb.control<number | null>(null)
   })
+
+  userCompanies$ = this.authService.getUserCompanies().pipe(
+    tap(companies => {
+      if (companies.length <= 1) {
+        const companyId = companies[0]?.companyId ?? null;
+
+        this.authForm.controls.company.setValue(companyId)
+        this.submit()
+      }
+    }),
+    filter(companies => companies.length > 1)
+  );
 
   submit() {
     if (this.authForm.valid) {
@@ -41,19 +50,13 @@ export class CompanyLayout {
         userName,
         userPassword,
         companyId
-      }).subscribe({
-        next: () => {
-          sessionStorage.removeItem('userName');
-          sessionStorage.removeItem('userPassword');
+      }).subscribe(() => {
+        sessionStorage.removeItem('userName');
+        sessionStorage.removeItem('userPassword');
 
-          this.router.navigate(['/main'])
-        },
-        error: (err) => this.snackBar.open(
-          err.error?.errorMessage, 'Fechar', {
-            duration: 3000
-          }
-        )
-      })
+        this.router.navigate(['/main'])
+      }
+      )
     }
   }
 }

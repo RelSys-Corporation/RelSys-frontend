@@ -5,6 +5,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatListModule } from '@angular/material/list';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
+import { AuthService } from '../../core/services/auth-service/auth-service';
 
 type NavItem = {
   label: string;
@@ -39,7 +40,7 @@ type NavItem = {
 })
 export class MainLayout {
   private readonly router = inject(Router);
-
+  private readonly authService = inject(AuthService);
 
 
   protected readonly opened = signal(true);
