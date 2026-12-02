@@ -1,3 +1,5 @@
+@use 'sass:color';
+
 :host {
   display: flex;
   flex-direction: column;
@@ -15,97 +17,53 @@
   font-weight: 500;
 }
 
-.sidenav-container {
-  flex: 1;
+.sidebar-container {
+  display: flex;
+  height: 100%;
 }
 
-.sidenav {
-  width: 240px;
+.sidebar {
+  width: 300px;
+  padding: 7px;
   background: var(--mat-sys-surface-container);
   border-right: 1px solid var(--mat-sys-outline-variant);
+  transition: all ease 0.2s;
 
-  &.collapsed {
+  &.closed {
+    transform: translateX(-200%);
+    border: none;
+    visibility: hidden;
     width: 0;
-    overflow: hidden;
+    padding: 0;
+  }
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  width: calc(100% - 30px);
+  padding: 0px 15px;
+  height: 50px;
+  margin: 5px 0;
+  gap: 10px;
+  border-radius: 30px;
+  overflow-x: hidden;
+  color: black;
+  text-decoration: none;
+  font-size: 1.2em;
+
+  &.active {
+    background-color: var(--mat-sys-secondary-container);
+  }
+
+  &:hover {
+    background-color: var(--mat-sys-secondary-container);
+    filter: brightness(90%);
   }
 }
 
 .content {
-  display: flex;
-  flex-direction: column;
-  padding: 0;
-}
-
-.content-wrapper {
-  flex: 1;
-  padding: 18px;
-  max-width: 100%;
-}
-
-.active {
-  background: var(--mat-sys-secondary-container);
-  border-radius: 0 24px 24px 0;
-}
-
-mat-nav-list a {
-  height: 48px;
-}
-
-.nav-group {
-  display: flex;
-  flex-direction: column;
-}
-
-.nav-group-toggle {
-  display: flex;
-  align-items: center;
-  gap: 16px;
   width: 100%;
-  cursor: pointer;
-  padding: 0 16px;
-  height: 48px;
-  box-sizing: border-box;
-  outline: none;
-
-  &:hover {
-    background: var(--mat-sys-surface-container-high);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--mat-sys-primary);
-    outline-offset: -2px;
-  }
-
-  .nav-group-label {
-    font: var(--mat-sys-body-large);
-  }
-
-  .expand-icon {
-    margin-left: auto;
-    transition: transform 0.2s ease;
-    font-size: 20px;
-    height: 20px;
-    width: 20px;
-
-    &.expanded {
-      transform: rotate(180deg);
-    }
-  }
+  padding: 10px;
 }
 
-.sub-items {
-  display: flex;
-  flex-direction: column;
-
-  .sub-item {
-    padding-left: 32px;
-    height: 40px;
-    font-size: 14px;
-
-    mat-icon {
-      font-size: 18px;
-      height: 18px;
-      width: 18px;
-    }
-  }
-}
