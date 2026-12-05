@@ -7,7 +7,7 @@
 
 <div class="sidebar-container">
   <aside class="sidebar" [class.closed]="!opened()">
-    @for (item of sidebarItems; track item.url) {
+    @for (item of sidebarItems(); track item.url) {
       <a
         class="sidebar-item"
         [routerLink]="item.url"

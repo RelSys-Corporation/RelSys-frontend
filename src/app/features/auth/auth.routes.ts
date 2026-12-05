@@ -35,6 +35,10 @@ export const authRoutes: Routes = [
             loadComponent: () => import('./pages/role/view-role').then(component => component.ViewRole)
           },
           {
+            path: 'lookup',
+            loadComponent: () => import('./pages/role/manage-role').then(component => component.ManageRole)
+          },
+          {
             path: ':id',
             loadComponent: () => import('./pages/role/manage-role').then(component => component.ManageRole)
           }

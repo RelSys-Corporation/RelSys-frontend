@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Service, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { environment } from '../../envirnoment';
-import { Observable } from 'rxjs';
+import { map, Observable, tap } from 'rxjs';
 import { localStorageKeys } from './../../../shared/constant/localStorageKeys'
 import { SystemEntities } from '../../../shared/constant/systemEntities.enum';
 
@@ -23,6 +23,8 @@ interface UserPermission {
   entity: string,
   actions: string[]
 }
+
+type PermissionsMap = Partial<Record<SystemEntities, string[]>>;
 
 @Service()
 export class AuthService {
@@ -51,32 +53,46 @@ export class AuthService {
     return true;
   }
 
-  private readonly permissionsMap = signal<Partial<Record<SystemEntities, string[]>>>(
+  private readonly permissionsMap = signal<PermissionsMap>(
     this.loadFromStorage()
   );
 
-  private loadFromStorage(): Partial<Record<SystemEntities, string[]>> {
+  private loadFromStorage(): PermissionsMap {
     const raw = localStorage.getItem(localStorageKeys.PERMISSION);
     if (!raw) return {};
 
     try {
-      return JSON.parse(raw);
+      return JSON.parse(raw) as PermissionsMap;
     } catch {
       return {};
     }
   }
 
-  public reloadPermissions(): void {
-      this.getUserPermissions().subscribe((permissions) => {
-        const map = Object.fromEntries(permissions.map(p => [p.entity, p.actions])) as Partial<Record<SystemEntities, string[]>>;
+  public setPermissions(): Observable<void> {
+    return this.getUserPermissions().pipe(
+      tap((permissions) => {
+        const map = Object.fromEntries(
+          permissions.map(p => [p.entity.toUpperCase(), p.actions])
+        ) as PermissionsMap;
 
         this.permissionsMap.set(map);
         localStorage.setItem(localStorageKeys.PERMISSION, JSON.stringify(map));
-      }
-    )
+      }),
+      map(() => void 0)
+    );
   }
 
   public havePermission(entity: SystemEntities, action: string): boolean {
     return this.permissionsMap()[entity]?.includes(action) ?? false;
+  }
+
+  public getEntityRoute(entity: SystemEntities, baseRoute: string): string | null {
+    const actions = this.permissionsMap()[entity] ?? [];
+
+    if (actions.includes('GET')) return `${baseRoute}/view`;
+    if (actions.includes('POST')) return `${baseRoute}/new`;
+    if (actions.includes('GET_ID') || actions.includes('PUT')) return `${baseRoute}/lookup`;
+
+    return null;
   }
 }

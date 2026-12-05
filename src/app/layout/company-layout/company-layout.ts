@@ -4,7 +4,7 @@ import { AuthService } from '../../core/services/auth-service/auth-service';
 import { AsyncPipe } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { filter, map, tap } from 'rxjs';
+import { filter, switchMap, tap } from 'rxjs';
 
 @Component({
   imports: [
@@ -50,7 +50,9 @@ export class CompanyLayout {
         userName,
         userPassword,
         companyId
-      }).subscribe(() => {
+      }).pipe(
+        switchMap(() => this.authService.setPermissions())
+      ).subscribe(() => {
         sessionStorage.removeItem('userName');
         sessionStorage.removeItem('userPassword');
 
