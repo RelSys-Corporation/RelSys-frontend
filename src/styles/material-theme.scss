@@ -1,0 +1,222 @@
+@use '@angular/material' as mat;
+
+html {
+  color-scheme: light;
+
+  @include mat.theme((
+    color: (
+      primary: mat.$azure-palette,
+      tertiary: mat.$orange-palette,
+    ),
+    typography: (
+      brand-family: ('"Wix Madefor Display"', sans-serif),
+      plain-family: ('"Instrument Sans"', sans-serif),
+      bold-weight: 700,
+      medium-weight: 600,
+      regular-weight: 400,
+    ),
+    density: 0,
+  ));
+
+  // RelSys Light Mode — exact M3 system color tokens from front_end_design
+  @include mat.theme-overrides((
+    primary: #0037b0,
+    on-primary: #ffffff,
+    primary-container: #1d4ed8,
+    on-primary-container: #cad3ff,
+    secondary: #4d5b94,
+    on-secondary: #ffffff,
+    secondary-container: #b0befe,
+    on-secondary-container: #3d4c83,
+    tertiary: #7f2500,
+    on-tertiary: #ffffff,
+    tertiary-container: #a73400,
+    on-tertiary-container: #ffc9b7,
+    error: #ba1a1a,
+    on-error: #ffffff,
+    error-container: #ffdad6,
+    on-error-container: #93000a,
+    background: #faf8ff,
+    on-background: #1a1b23,
+    surface: #faf8ff,
+    surface-dim: #d9d9e5,
+    surface-bright: #faf8ff,
+    surface-container-lowest: #ffffff,
+    surface-container-low: #f3f2fe,
+    surface-container: #ededf9,
+    surface-container-high: #e8e7f3,
+    surface-container-highest: #e2e1ed,
+    on-surface: #1a1b23,
+    surface-variant: #e0e1f4,
+    on-surface-variant: #434655,
+    outline: #747686,
+    outline-variant: #c4c5d7,
+    inverse-surface: #2e3039,
+    inverse-on-surface: #f0f0fb,
+    inverse-primary: #b7c4ff,
+    shadow: #000000,
+    scrim: #000000,
+  ));
+
+  // RelSys semantic extension tokens (Light)
+  --relsys-success: #006d30;
+  --relsys-on-success: #ffffff;
+  --relsys-success-container: #95f8a7;
+  --relsys-on-success-container: #00210a;
+  --relsys-warning: #9b4500;
+  --relsys-on-warning: #ffffff;
+  --relsys-warning-container: #ffdbca;
+  --relsys-on-warning-container: #331200;
+  --relsys-info: #006399;
+  --relsys-on-info: #ffffff;
+  --relsys-info-container: #cde5ff;
+  --relsys-on-info-container: #001d32;
+
+  // Official Angular Material 3 component overrides via M3 mixins only
+  @include mat.form-field-overrides((
+    outlined-container-shape: 8px,
+    outlined-outline-color: var(--mat-sys-outline-variant),
+    outlined-hover-outline-color: var(--mat-sys-outline),
+    outlined-focus-outline-color: var(--mat-sys-primary),
+    outlined-label-text-color: var(--mat-sys-on-surface-variant),
+    outlined-focus-label-text-color: var(--mat-sys-primary),
+    outlined-input-text-color: var(--mat-sys-on-surface),
+    outlined-input-text-placeholder-color: var(--mat-sys-on-surface-variant),
+    leading-icon-color: var(--mat-sys-on-surface-variant),
+    trailing-icon-color: var(--mat-sys-on-surface-variant),
+    container-vertical-padding: 10px,
+    container-height: 44px,
+  ));
+
+  @include mat.button-overrides((
+    filled-container-shape: 8px,
+    filled-container-height: 44px,
+    filled-horizontal-padding: 20px,
+    filled-container-color: var(--mat-sys-primary),
+    filled-label-text-color: var(--mat-sys-on-primary),
+    outlined-container-shape: 8px,
+    outlined-container-height: 40px,
+    outlined-horizontal-padding: 16px,
+    outlined-outline-color: var(--mat-sys-outline-variant),
+    outlined-label-text-color: var(--mat-sys-on-surface),
+    text-container-shape: 8px,
+    text-label-text-color: var(--mat-sys-primary),
+  ));
+
+  @include mat.icon-button-overrides((
+    icon-color: var(--mat-sys-on-surface-variant),
+    state-layer-size: 40px,
+  ));
+
+  @include mat.checkbox-overrides((
+    selected-icon-color: var(--mat-sys-primary),
+    selected-hover-icon-color: var(--mat-sys-primary-container),
+    selected-focus-icon-color: var(--mat-sys-primary),
+    selected-pressed-icon-color: var(--mat-sys-primary),
+    selected-checkmark-color: var(--mat-sys-on-primary),
+    unselected-icon-color: var(--mat-sys-outline),
+    label-text-color: var(--mat-sys-on-surface-variant),
+  ));
+
+  @include mat.toolbar-overrides((
+    container-background-color: var(--mat-sys-surface-container-lowest),
+    container-text-color: var(--mat-sys-on-surface),
+    standard-height: 64px,
+    mobile-height: 64px,
+  ));
+
+  @include mat.sidenav-overrides((
+    container-background-color: var(--mat-sys-surface-container-lowest),
+    container-text-color: var(--mat-sys-on-surface),
+    container-divider-color: var(--mat-sys-outline-variant),
+    container-width: 256px,
+    container-shape: 0px,
+    content-background-color: var(--mat-sys-surface),
+    content-text-color: var(--mat-sys-on-surface),
+  ));
+
+  @include mat.table-overrides((
+    background-color: var(--mat-sys-surface-container-lowest),
+    header-headline-color: var(--mat-sys-on-surface-variant),
+    header-headline-size: 12px,
+    header-headline-weight: 600,
+    row-item-outline-color: var(--mat-sys-outline-variant),
+    row-item-label-text-color: var(--mat-sys-on-surface),
+    row-item-label-text-size: 14px,
+    header-container-height: 44px,
+    row-item-container-height: 52px,
+  ));
+
+  @include mat.menu-overrides((
+    container-color: var(--mat-sys-surface-container-lowest),
+    container-shape: 12px,
+    item-label-text-color: var(--mat-sys-on-surface),
+    item-icon-color: var(--mat-sys-on-surface-variant),
+    divider-color: var(--mat-sys-outline-variant),
+  ));
+
+  @include mat.snack-bar-overrides((
+    container-color: var(--mat-sys-inverse-surface),
+    supporting-text-color: var(--mat-sys-inverse-on-surface),
+    button-color: var(--mat-sys-inverse-primary),
+    container-shape: 8px,
+  ));
+}
+
+html.dark {
+  color-scheme: dark;
+
+  // RelSys Dark Mode — exact M3 system color tokens from front_end_design
+  @include mat.theme-overrides((
+    primary: #b7c4ff,
+    on-primary: #002682,
+    primary-container: #1d4ed8,
+    on-primary-container: #cad3ff,
+    secondary: #b7c4ff,
+    on-secondary: #1d2c63,
+    secondary-container: #35437b,
+    on-secondary-container: #a4b2f1,
+    tertiary: #ffb59c,
+    on-tertiary: #5c1900,
+    tertiary-container: #a73400,
+    on-tertiary-container: #ffc9b7,
+    error: #ffb4ab,
+    on-error: #690005,
+    error-container: #93000a,
+    on-error-container: #ffdad6,
+    background: #11131b,
+    on-background: #e2e1ed,
+    surface: #11131b,
+    surface-dim: #11131b,
+    surface-bright: #373942,
+    surface-container-lowest: #0c0e16,
+    surface-container-low: #1a1b23,
+    surface-container: #1e1f27,
+    surface-container-high: #282932,
+    surface-container-highest: #33343d,
+    on-surface: #e2e1ed,
+    surface-variant: #434655,
+    on-surface-variant: #c4c5d7,
+    outline: #8e90a0,
+    outline-variant: #434655,
+    inverse-surface: #e2e1ed,
+    inverse-on-surface: #2e3039,
+    inverse-primary: #2151da,
+    shadow: #000000,
+    scrim: #000000,
+  ));
+
+  // RelSys semantic extension tokens (Dark)
+  --relsys-success: #79db8d;
+  --relsys-on-success: #003916;
+  --relsys-success-container: #005323;
+  --relsys-on-success-container: #95f8a7;
+  --relsys-warning: #ffb68e;
+  --relsys-on-warning: #532200;
+  --relsys-warning-container: #763300;
+  --relsys-on-warning-container: #ffdbca;
+  --relsys-info: #94ccff;
+  --relsys-on-info: #003352;
+  --relsys-info-container: #004b74;
+  --relsys-on-info-container: #cde5ff;
+}

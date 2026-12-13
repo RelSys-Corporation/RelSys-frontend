@@ -1,39 +1,33 @@
 import { Routes } from '@angular/router';
-import { Layout } from './layout/layout';
+
+import { authGuard } from './core/guards/auth.guard';
+import { companySelectedGuard } from './core/guards/company-selected.guard';
 
 export const routes: Routes = [
   {
+    path: 'auth',
+    loadChildren: () => import('./features/auth/auth.routes').then((m) => m.AUTH_ROUTES),
+  },
+  {
     path: '',
-    component: Layout,
+    canActivate: [authGuard, companySelectedGuard],
+    loadComponent: () =>
+      import('./shared/layout/main-shell/main-shell.component').then((m) => m.MainShellComponent),
     children: [
       {
-        path: 'sales',
-        loadComponent: () => import('./pages/sales/sales').then(c => c.default),
+        path: 'dashboard',
+        loadChildren: () =>
+          import('./features/dashboard/dashboard.routes').then((m) => m.DASHBOARD_ROUTES),
       },
       {
-        path: 'products',
-        loadComponent: () => import('./pages/products/products').then(c => c.default),
+        path: '',
+        pathMatch: 'full',
+        redirectTo: 'dashboard',
       },
-      {
-        path: 'products-list',
-        loadComponent: () =>
-          import('./pages/products-list/products-list').then(c => c.default),
-      },
-      {
-        path: 'product-receive',
-        loadComponent: () =>
-          import('./pages/product-receive/product-receive').then(c => c.default),
-      },
-      {
-        path: 'labels',
-        loadComponent: () => import('./pages/labels/labels').then(c => c.default),
-      },
-      {
-        path: 'suppliers',
-        loadComponent: () =>
-          import('./pages/suppliers/suppliers').then(c => c.default),
-      },
-      { path: '', redirectTo: '/sales', pathMatch: 'full' },
     ],
+  },
+  {
+    path: '**',
+    redirectTo: 'auth/login',
   },
 ];
